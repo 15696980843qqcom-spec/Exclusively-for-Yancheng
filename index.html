@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>韩版衣服风格导航 · 爆款轮播图鉴与商品直达</title>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --card: #FFFFFF;
+      --text: #18181B;
+      --muted: #71717A;
+      --border: #E4E4E7;
+      --soft: #F4F4F5;
+      --accent: #18181B;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FFE4E6;
+      --emerald: #047857;
+      --emerald-bg: #ECFDF5;
+      --amber: #B45309;
+      --amber-bg: #FFFBEB;
+      --indigo: #4338CA;
+      --indigo-bg: #EEF2FF;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .btn-pill.active-fav {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--soft);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .location-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--rose-bg);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .snapshot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: #52525B;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #A1A1AA;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #fff;
+      border-color: #71717A;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .filters-wrap {
+      border-top: 1px solid var(--soft);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+      width: 32px;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      background: var(--soft);
+      color: #3F3F46;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .filter-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 34px;
+    }
+
+    /* Section Header */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .results-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .count-pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #3F3F46;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: #E4E4E7;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #52525B;
+    }
+
+    .view-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    /* Carousel */
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--soft);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .carousel-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .carousel-link:hover .carousel-img {
+      transform: scale(1.02);
+    }
+
+    .carousel-counter {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cover-fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      z-index: 4;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #18181B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      z-index: 4;
+    }
+
+    .carousel-arrow.prev { left: 8px; }
+    .carousel-arrow.next { right: 8px; }
+
+    .carousel-arrow:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 30px 12px 10px;
+      background: linear-gradient(to top, rgba(24, 24, 27, 0.85), transparent);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .cover-caption-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cover-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    .cover-cta {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #fff;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.45);
+      transition: all 0.2s ease;
+      pointer-events: auto;
+    }
+
+    .carousel-dot.active {
+      width: 16px;
+      background: #fff;
+    }
+
+    .card-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--soft);
+      color: #3F3F46;
+    }
+
+    .badge-direct {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .badge-proxy {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .badge-cn {
+      background: var(--indigo-bg);
+      color: var(--indigo);
+    }
+
+    .card-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .info-block {
+      background: var(--bg);
+      border: 1px solid var(--soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .block-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .block-text {
+      font-size: 13px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .item-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .item-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: #27272A;
+    }
+
+    .curated-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .curated-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card-footer {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      min-height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid var(--soft);
+      vertical-align: top;
+    }
+
+    .table-thumb {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .empty-state {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(24, 24, 27, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--soft);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      color: #3F3F46;
+    }
+
+    .modal-carousel-radius {
+      border-radius: 12px;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--soft);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .meta-k {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-v {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .tip-box {
+      background: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: #3F3F46;
+    }
+
+    .modal-foot {
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--soft);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    @media (min-width: 640px) {
+      .brand-sub { display: block; }
+      .panel { padding: 24px; }
+      .hero-title { font-size: 24px; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; }
+    }
+
+    @media (min-width: 960px) {
+      .hero-top {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .search-box { width: 300px; flex-shrink: 0; }
+      .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div>
+          <h1 class="brand-title">韩版衣服风格导航</h1>
+          <p class="brand-sub">可翻阅爆款图鉴 · 点击图片直达官网商品页</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-tips" type="button" class="btn-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span>海淘/寄国内攻略</span>
+        </button>
+        <button id="btn-fav-filter" type="button" class="btn-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span>收藏</span>
+          <span id="fav-count" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="hero-top">
+        <div>
+          <div class="tag-row">
+            <div class="location-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>左右翻阅爆款图 · 点击图片直达商品页</span>
+            </div>
+            <span id="snapshot-tag" class="snapshot-tag">正在加载最新数据…</span>
+          </div>
+          <h2 class="hero-title">看图翻款，直达每家爆火单品</h2>
+          <p class="hero-desc">每家店配有可左右切换（手机支持手指滑动）的爆款穿搭示范图，标注热销特点并绑定真实官网商品页或每日热销榜链接。</p>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search-input" class="search-input" type="text" placeholder="搜风格、单品（如牛仔裤/包包）或平台..." />
+          <button id="btn-clear-search" type="button" class="clear-btn hidden" aria-label="清除搜索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-wrap">
+        <div class="filter-row">
+          <span class="filter-label">风格</span>
+          <div id="style-filters" class="filter-scroll"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">价位</span>
+          <div id="price-filters" class="filter-scroll"></div>
+        </div>
+        <div class="filter-footer">
+          <div class="filter-row" style="flex:1; min-width: 180px;">
+            <span class="filter-label">性别</span>
+            <div id="gender-filters" class="filter-scroll"></div>
+          </div>
+          <button id="btn-reset" type="button" class="reset-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>重置筛选</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section style="display:flex; flex-direction:column; gap:14px;">
+      <div class="results-bar">
+        <div class="results-title-group">
+          <h3 class="results-title">六大精选平台</h3>
+          <span id="result-count" class="count-pill">6 个网站</span>
+        </div>
+
+        <div class="view-switch">
+          <button id="view-cards" type="button" class="view-btn active">卡片</button>
+          <button id="view-table" type="button" class="view-btn">表格</button>
+        </div>
+      </div>
+
+      <div id="cards-container" class="cards-grid"></div>
+
+      <div id="table-container" class="table-wrap hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>穿搭图</th>
+              <th>平台名称</th>
+              <th>店铺风格</th>
+              <th>主打单品</th>
+              <th>适合人群</th>
+              <th>站内精选内容</th>
+              <th style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <h4 style="margin:0 0 6px; font-size:16px;">没有找到匹配的网站</h4>
+        <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">可以尝试更换关键词或重置筛选条件。</p>
+        <button id="btn-empty-reset" type="button" class="btn-primary" style="padding:0 18px;">查看全部 6 个网站</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    韩版衣服风格导航 · 每日自动更新版（由 GitHub Actions 定时抓取更新 data.json，点击图片可直达官网最新商品页）
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="badges" style="margin-bottom:4px;">
+            <span id="modal-badge" class="badge"></span>
+            <span id="modal-price" class="badge badge-proxy"></span>
+          </div>
+          <h3 id="modal-title" style="margin:0; font-size:18px; font-weight:700;"></h3>
+        </div>
+        <button id="btn-close-modal" type="button" aria-label="关闭弹窗" style="padding:6px; color:var(--muted);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-carousel-slot"></div>
+        <p id="modal-desc" style="margin:0;"></p>
+        <div class="modal-grid">
+          <div>
+            <div class="meta-k">店铺风格</div>
+            <div id="modal-style-detail" class="meta-v"></div>
+          </div>
+          <div>
+            <div class="meta-k">适合人群</div>
+            <div id="modal-audience" class="meta-v"></div>
+          </div>
+          <div>
+            <div class="meta-k">物流与配送</div>
+            <div id="modal-shipping" class="meta-v"></div>
+          </div>
+          <div>
+            <div class="meta-k">寄给中国家人</div>
+            <div id="modal-cn" class="meta-v"></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">主打单品</div>
+          <div id="modal-items" class="item-pills"></div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">站内精选内容与实时入口</div>
+          <div id="modal-curated-desc" style="font-size:13px; margin-bottom:8px;"></div>
+          <div id="modal-curated-links" class="curated-links"></div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px;">选购小贴士</div>
+          <div id="modal-tip" class="tip-box"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="modal-fav-btn" type="button" class="btn-outline" style="padding:0 16px;">收藏</button>
+        <a id="modal-link" href="https://global.musinsa.com/us/trending/items" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;">
+          <span>查看官网最新热销</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips Modal -->
+  <div id="tips-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 style="margin:0; font-size:17px; font-weight:700;">美国海淘 & 寄给中国家人攻略</h3>
+        <button id="btn-close-tips" type="button" aria-label="关闭攻略" style="padding:6px; color:var(--muted);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <strong style="color:var(--text);">1. 关于“实时更新”的说明</strong>
+          <p style="margin:4px 0 0;">页面与数据已分离：<code>data.json</code> 由 GitHub Actions 每天定时更新，打开网页时会自动加载最新快照。点击任意轮播图仍可直达官网查看当前实时价格与库存。</p>
+        </div>
+        <div>
+          <strong style="color:var(--text);">2. 在美国自己穿：选直邮最省心</strong>
+          <p style="margin:4px 0 0;">优先逛 MUSINSA USA、LEWKIN、W Concept、Codibook，全部支持美国直邮与英文页面，LEWKIN 满 $80 免邮，W Concept 与 Codibook 新人常有 10% 首单折扣。</p>
+        </div>
+        <div>
+          <strong style="color:var(--text);">3. 买给中国家人：优先天猫官方旗舰店</strong>
+          <p style="margin:4px 0 0;">MUSINSA 已开设天猫官方旗舰店（含 MUSINSA STANDARD 基础款店），人在美国也能用淘宝/支付宝填家人地址下单，国内仓发货快、退换最省心。</p>
+        </div>
+      </div>
+      <div class="modal-foot" style="justify-content:flex-end;">
+        <button id="btn-confirm-tips" type="button" class="btn-primary" style="padding:0 20px;">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let PLATFORMS = [];;
+
+    const STYLE_OPTIONS = ['全部', '潮流街头', '设计师/极简', '日常甜美', '平价百货'];
+    const PRICE_OPTIONS = ['全部价位', '平价', '平价至中高端', '中高端'];
+    const GENDER_OPTIONS = ['全部', '女装', '男装'];
+
+    const state = {
+      search: '',
+      style: '全部',
+      price: '全部价位',
+      gender: '全部',
+      onlyFav: false,
+      view: 'cards',
+      favorites: loadFavorites(),
+      slideIndex: {},
+      modalSlideIndex: 0,
+      activeModalId: null
+    };
+
+    function loadFavorites() {
+      try {
+        const raw = localStorage.getItem('kfashion_favs_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return new Set(parsed);
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem('kfashion_favs_v1', JSON.stringify(Array.from(state.favorites)));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2000);
+    }
+
+    function heartSvg(filled) {
+      return filled
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#E11D48" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52525B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+    }
+
+    function externalSvg(size = 13) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>`;
+    }
+
+    function chevronSvg(dir) {
+      return dir === 'prev'
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+    }
+
+    function getSlideIdx(id) {
+      return state.slideIndex[id] || 0;
+    }
+
+    function setSlideIdx(id, idx, total) {
+      state.slideIndex[id] = (idx + total) % total;
+    }
+
+    function buildCarouselElement(item, currentIdx, options) {
+      const { isModal = false, onIndexChange } = options;
+      const slides = item.slides;
+      const slide = slides[currentIdx] || slides[0];
+      const isFav = state.favorites.has(item.id);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'carousel-wrap' + (isModal ? ' modal-carousel-radius' : '');
+
+      wrap.innerHTML = `
+        <a href="${slide.url}" target="_blank" rel="noopener noreferrer" class="carousel-link" aria-label="${slide.label} - ${slide.cta}">
+          <img src="${slide.image}" alt="${item.name} ${slide.label}" class="carousel-img" />
+        </a>
+        <div class="carousel-counter">${currentIdx + 1} / ${slides.length}</div>
+        ${isModal ? '' : `<button type="button" data-fav-id="${item.id}" aria-label="收藏 ${item.name}" class="cover-fav-btn">${heartSvg(isFav)}</button>`}
+        ${slides.length > 1 ? `
+          <button type="button" data-dir="prev" aria-label="上一张" class="carousel-arrow prev">${chevronSvg('prev')}</button>
+          <button type="button" data-dir="next" aria-label="下一张" class="carousel-arrow next">${chevronSvg('next')}</button>
+        ` : ''}
+        <div class="cover-overlay">
+          <div class="cover-caption-row">
+            <span class="cover-tag">${slide.label}</span>
+            <span class="cover-cta">${slide.cta} ${externalSvg(11)}</span>
+          </div>
+          ${slides.length > 1 ? `
+            <div class="carousel-dots">
+              ${slides.map((_, i) => `<button type="button" data-dot="${i}" aria-label="查看第 ${i + 1} 张" class="carousel-dot ${i === currentIdx ? 'active' : ''}"></button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const prevBtn = wrap.querySelector('[data-dir="prev"]');
+      const nextBtn = wrap.querySelector('[data-dir="next"]');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onIndexChange((currentIdx - 1 + slides.length) % slides.length);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onIndexChange((currentIdx + 1) % slides.length);
+        });
+      }
+
+      wrap.querySelectorAll('[data-dot]').forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          onIndexChange(Number(dot.getAttribute('data-dot')));
+        });
+      });
+
+      const favBtn = wrap.querySelector('[data-fav-id]');
+      if (favBtn) {
+        favBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(item.id);
+        });
+      }
+
+      // Touch swipe support for mobile
+      let touchStartX = null;
+      wrap.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      }, { passive: true });
+
+      wrap.addEventListener('touchend', (e) => {
+        if (touchStartX === null || !e.changedTouches || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 40 && slides.length > 1) {
+          const next = dx < 0
+            ? (currentIdx + 1) % slides.length
+            : (currentIdx - 1 + slides.length) % slides.length;
+          onIndexChange(next);
+        }
+      }, { passive: true });
+
+      return wrap;
+    }
+
+    function getFilteredPlatforms() {
+      const q = state.search.trim().toLowerCase();
+      return PLATFORMS.filter((item) => {
+        if (state.onlyFav && !state.favorites.has(item.id)) return false;
+        if (state.style !== '全部' && item.styleCategory !== state.style) return false;
+        if (state.price !== '全部价位' && item.priceTier !== state.price) return false;
+        if (state.gender !== '全部' && !item.genders.includes(state.gender)) return false;
+        if (q) {
+          const hay = [
+            item.name,
+            item.subtitle,
+            item.styleCategory,
+            item.styleDetail,
+            item.audience,
+            item.signatureItems.join(' '),
+            item.curatedSummary,
+            item.slides.map((s) => s.label).join(' '),
+            item.description
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterPills(containerId, options, activeValue, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = opt === activeValue ? 'chip active' : 'chip';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => onSelect(opt));
+        el.appendChild(btn);
+      });
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) {
+        state.favorites.delete(id);
+        showToast('已从收藏移除');
+      } else {
+        state.favorites.add(id);
+        showToast('已加入收藏');
+      }
+      saveFavorites();
+      render();
+      if (state.activeModalId === id) updateModalFavButton(id);
+    }
+
+    function renderModalCarousel(item) {
+      const slot = document.getElementById('modal-carousel-slot');
+      slot.innerHTML = '';
+      const carousel = buildCarouselElement(item, state.modalSlideIndex, {
+        isModal: true,
+        onIndexChange: (newIdx) => {
+          state.modalSlideIndex = newIdx;
+          renderModalCarousel(item);
+        }
+      });
+      slot.appendChild(carousel);
+    }
+
+    function openDetailModal(id) {
+      const item = PLATFORMS.find((p) => p.id === id);
+      if (!item) return;
+      state.activeModalId = id;
+      state.modalSlideIndex = getSlideIdx(id);
+      document.getElementById('modal-badge').textContent = item.styleCategory;
+      document.getElementById('modal-price').textContent = item.priceTier;
+      document.getElementById('modal-title').textContent = item.name + ' · ' + item.subtitle;
+      renderModalCarousel(item);
+      document.getElementById('modal-desc').textContent = item.description;
+      document.getElementById('modal-style-detail').textContent = item.styleDetail;
+      document.getElementById('modal-audience').textContent = item.audience;
+      document.getElementById('modal-shipping').textContent = item.shipping;
+      document.getElementById('modal-cn').textContent = item.chinaSupport;
+      document.getElementById('modal-items').innerHTML = item.signatureItems.map((s) => `<span class="item-pill">${s}</span>`).join('');
+      document.getElementById('modal-curated-desc').textContent = item.curatedSummary;
+      document.getElementById('modal-curated-links').innerHTML = item.curatedLinks
+        .map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="curated-link"><span>${l.label}</span>${externalSvg()}</a>`)
+        .join('');
+      document.getElementById('modal-tip').textContent = item.tip;
+      document.getElementById('modal-link').href = item.url;
+      updateModalFavButton(id);
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function updateModalFavButton(id) {
+      const btn = document.getElementById('modal-fav-btn');
+      const isFav = state.favorites.has(id);
+      btn.innerHTML = heartSvg(isFav) + '<span>' + (isFav ? '已收藏' : '收藏') + '</span>';
+    }
+
+    function renderCards(items) {
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '';
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const topWrap = document.createElement('div');
+        const carousel = buildCarouselElement(item, getSlideIdx(item.id), {
+          isModal: false,
+          onIndexChange: (newIdx) => {
+            setSlideIdx(item.id, newIdx, item.slides.length);
+            renderCards(getFilteredPlatforms());
+          }
+        });
+        topWrap.appendChild(carousel);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        body.innerHTML = `
+          <div>
+            <div class="badges">
+              <span class="badge">${item.styleCategory}</span>
+              <span class="badge ${item.directUS ? 'badge-direct' : 'badge-proxy'}">${item.directUS ? '美国直邮' : '需转运'}</span>
+              ${item.cnReady ? '<span class="badge badge-cn">可寄中国</span>' : ''}
+            </div>
+            <h4 class="card-name">${item.name}</h4>
+            <p class="card-sub">${item.subtitle}</p>
+          </div>
+
+          <div class="info-block">
+            <div class="block-label">店铺风格</div>
+            <p class="block-text">${item.styleDetail}</p>
+          </div>
+
+          <div class="info-block">
+            <div class="block-label">主打单品</div>
+            <div class="item-pills">
+              ${item.signatureItems.map((s) => `<span class="item-pill">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="info-block">
+            <div class="block-label">适合人群</div>
+            <p class="block-text">${item.audience}</p>
+          </div>
+
+          <div class="info-block">
+            <div class="block-label">站内精选与商品直达</div>
+            <p class="block-text">${item.curatedSummary}</p>
+            <div class="curated-links">
+              ${item.curatedLinks.map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="curated-link"><span>${l.label}</span>${externalSvg()}</a>`).join('')}
+            </div>
+          </div>
+        `;
+        topWrap.appendChild(body);
+        card.appendChild(topWrap);
+
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+        footer.innerHTML = `
+          <div class="card-meta">
+            <div>价位：<strong>${item.priceTier}</strong></div>
+            <div>语言：<strong>${item.language}</strong></div>
+          </div>
+          <div class="card-actions">
+            <button type="button" data-detail-id="${item.id}" class="btn-outline">详情与翻阅</button>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>前往官网</span>
+              ${externalSvg()}
+            </a>
+          </div>
+        `;
+        card.appendChild(footer);
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('[data-detail-id]').forEach((btn) => {
+        btn.addEventListener('click', () => openDetailModal(btn.getAttribute('data-detail-id')));
+      });
+    }
+
+    function renderTable(items) {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      items.forEach((item) => {
+        const firstSlide = item.slides[0];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><a href="${firstSlide.url}" target="_blank" rel="noopener noreferrer"><img src="${firstSlide.image}" alt="${item.name}" class="table-thumb" /></a></td>
+          <td><div style="font-weight:700;">${item.name}</div><div style="font-size:12px; color:var(--muted);">${item.priceTier} · ${item.genders.join('/')}</div></td>
+          <td>${item.styleDetail}</td>
+          <td>${item.signatureItems.slice(0, 3).join('、')}</td>
+          <td>${item.audience}</td>
+          <td>${item.curatedSummary}</td>
+          <td style="text-align:right; white-space:nowrap;">
+            <button type="button" data-table-detail="${item.id}" class="btn-outline" style="min-height:32px; padding:0 10px; font-size:12px; margin-right:6px;">详情</button>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:32px; padding:0 12px; font-size:12px;">官网 ${externalSvg()}</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll('[data-table-detail]').forEach((btn) => {
+        btn.addEventListener('click', () => openDetailModal(btn.getAttribute('data-table-detail')));
+      });
+    }
+
+    function render() {
+      renderFilterPills('style-filters', STYLE_OPTIONS, state.style, (val) => { state.style = val; render(); });
+      renderFilterPills('price-filters', PRICE_OPTIONS, state.price, (val) => { state.price = val; render(); });
+      renderFilterPills('gender-filters', GENDER_OPTIONS, state.gender, (val) => { state.gender = val; render(); });
+
+      document.getElementById('fav-count').textContent = String(state.favorites.size);
+      const favBtn = document.getElementById('btn-fav-filter');
+      favBtn.classList.toggle('active-fav', state.onlyFav);
+
+      const filtered = getFilteredPlatforms();
+      document.getElementById('result-count').textContent = filtered.length + ' 个网站';
+
+      const cardsEl = document.getElementById('cards-container');
+      const tableEl = document.getElementById('table-container');
+      const emptyEl = document.getElementById('empty-state');
+
+      document.getElementById('view-cards').classList.toggle('active', state.view === 'cards');
+      document.getElementById('view-table').classList.toggle('active', state.view === 'table');
+
+      if (filtered.length === 0) {
+        cardsEl.classList.add('hidden');
+        tableEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        if (state.view === 'cards') {
+          cardsEl.classList.remove('hidden');
+          tableEl.classList.add('hidden');
+          renderCards(filtered);
+        } else {
+          cardsEl.classList.add('hidden');
+          tableEl.classList.remove('hidden');
+          renderTable(filtered);
+        }
+      }
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.style = '全部';
+      state.price = '全部价位';
+      state.gender = '全部';
+      state.onlyFav = false;
+      document.getElementById('search-input').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      render();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.search);
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        render();
+      });
+
+      document.getElementById('btn-fav-filter').addEventListener('click', () => {
+        state.onlyFav = !state.onlyFav;
+        render();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', resetAllFilters);
+      document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
+      document.getElementById('view-cards').addEventListener('click', () => { state.view = 'cards'; render(); });
+      document.getElementById('view-table').addEventListener('click', () => { state.view = 'table'; render(); });
+
+      const detailModal = document.getElementById('detail-modal');
+      document.getElementById('btn-close-modal').addEventListener('click', () => { detailModal.classList.add('hidden'); state.activeModalId = null; });
+      detailModal.addEventListener('click', (e) => { if (e.target === detailModal) { detailModal.classList.add('hidden'); state.activeModalId = null; } });
+      document.getElementById('modal-fav-btn').addEventListener('click', () => { if (state.activeModalId) toggleFavorite(state.activeModalId); });
+
+      const tipsModal = document.getElementById('tips-modal');
+      document.getElementById('btn-tips').addEventListener('click', () => tipsModal.classList.remove('hidden'));
+      document.getElementById('btn-close-tips').addEventListener('click', () => tipsModal.classList.add('hidden'));
+      document.getElementById('btn-confirm-tips').addEventListener('click', () => tipsModal.classList.add('hidden'));
+      tipsModal.addEventListener('click', (e) => { if (e.target === tipsModal) tipsModal.classList.add('hidden'); });
+
+      async function loadData() {
+        const tag = document.getElementById('snapshot-tag');
+        try {
+          const resp = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const payload = await resp.json();
+          PLATFORMS = Array.isArray(payload.platforms) ? payload.platforms : [];
+          const dateStr = (payload.updatedAt || '').slice(0, 10) || '未知';
+          if (tag) {
+            tag.textContent = `数据更新于 ${dateStr} · 每日自动同步`;
+          }
+          const countBtn = document.getElementById('btn-empty-reset');
+          if (countBtn && PLATFORMS.length > 0) {
+            countBtn.textContent = `查看全部 ${PLATFORMS.length} 个网站`;
+          }
+        } catch (err) {
+          console.error('加载 data.json 失败:', err);
+          if (tag) {
+            tag.textContent = '数据加载失败（请通过 http/https 服务访问）';
+          }
+        }
+        render();
+      }
+      loadData();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+{
+  "updatedAt": "2026-12-16T00:00:00Z",
+  "scheduleNote": "每日 UTC 01:00（北京时间 09:00）自动更新",
+  "platforms": [
+    {
+      "id": "musinsa",
+      "name": "MUSINSA USA",
+      "subtitle": "韩国最大潮流百货集合店",
+      "url": "https://global.musinsa.com/us/trending/items",
+      "styleCategory": "潮流街头",
+      "styleDetail": "韩系街头潮牌、运动休闲、高性价比极简基础款（300+ 品牌）",
+      "priceTier": "平价至中高端",
+      "genders": [
+        "女装",
+        "男装"
+      ],
+      "audience": "18–35岁男女生、喜欢街头潮牌或买高质感基础款的人",
+      "signatureItems": [
+        "MUSINSA STANDARD 基础针织/西裤",
+        "连帽卫衣",
+        "工装夹克",
+        "明星同款球鞋"
+      ],
+      "curatedSummary": "站内必逛每日更新的「Global Best Sellers 热销榜」与「年终大促（低至2折）」。",
+      "curatedLinks": [
+        {
+          "label": "每日更新热销榜",
+          "url": "https://global.musinsa.com/us/trending/items"
+        },
+        {
+          "label": "美国站主页",
+          "url": "https://global.musinsa.com/us/main"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/musinsa_1.jpg",
+          "label": "爆款：Oversize 西装 + 阔腿西裤",
+          "cta": "直达热销榜",
+          "url": "https://global.musinsa.com/us/trending/items"
+        },
+        {
+          "image": "./assets/musinsa_2.jpg",
+          "label": "爆款：拉链连帽卫衣 + 工装裤",
+          "cta": "逛男女榜",
+          "url": "https://global.musinsa.com/us/trending"
+        }
+      ],
+      "shipping": "韩国直邮美国（满额免邮）",
+      "chinaSupport": "已开天猫官方旗舰店（寄家人首选）",
+      "language": "英文界面",
+      "description": "相当于韩国本土的潮流百货，正品保障，既有小众潮牌也有平价神级基础款。",
+      "tip": "如果给中国家人买，直接在淘宝搜“MUSINSA STANDARD 旗舰店”或“MUSINSA 旗舰店”，国内仓直发且退换方便。",
+      "directUS": true,
+      "cnReady": true,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    },
+    {
+      "id": "wconcept",
+      "name": "W Concept",
+      "subtitle": "韩国设计师品牌集合平台",
+      "url": "https://www.wconcept.com/",
+      "styleCategory": "设计师/极简",
+      "styleDetail": "现代极简、轻熟优雅、先锋独立设计师风（3000+ 品牌）",
+      "priceTier": "中高端",
+      "genders": [
+        "女装",
+        "男装"
+      ],
+      "audience": "22–40岁职场轻熟人群、追求剪裁与质感、不想撞衫的人",
+      "signatureItems": [
+        "羊毛大衣与风衣",
+        "设计师西装",
+        "不对称针织衫",
+        "小众真皮包袋"
+      ],
+      "curatedSummary": "聚集 Ader Error、Andersson Bell、monde monde 等头部韩国设计师品牌，主打外套与小众皮包。",
+      "curatedLinks": [
+        {
+          "label": "象牙白皮质折叠包",
+          "url": "https://www.wconcept.com/product/premium-leather-medium-folder-bag-ivory-/720401625.html"
+        },
+        {
+          "label": "Reike Nen 月牙包",
+          "url": "https://www.wconcept.com/product/tassel-mini-dal-bag/710551152.html"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/wconcept_1.jpg",
+          "label": "爆款：极简羊毛长款大衣穿搭",
+          "cta": "前往官网",
+          "url": "https://www.wconcept.com/"
+        },
+        {
+          "image": "./assets/wconcept_2.jpg",
+          "label": "爆款单品：monde monde 真皮折叠包",
+          "cta": "直达商品页",
+          "url": "https://www.wconcept.com/product/premium-leather-medium-folder-bag-ivory-/720401625.html"
+        }
+      ],
+      "shipping": "直邮美国与全球 44+ 国家/地区",
+      "chinaSupport": "支持全球多国配送（跨境退换较贵）",
+      "language": "英文界面",
+      "description": "韩国代表性的设计师买手平台，选品审美在线，适合购买单价较高、耐穿的外套与包袋。",
+      "tip": "建议下载 App 领新人折扣券，或等季中大促入手大衣和真皮包包。",
+      "directUS": true,
+      "cnReady": true,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    },
+    {
+      "id": "lewkin",
+      "name": "LEWKIN",
+      "subtitle": "韩系街头 · Acubi / Y2K",
+      "url": "https://lewkin.com/collections/korean-street-fashion",
+      "styleCategory": "潮流街头",
+      "styleDetail": "韩系街头辣妹、Acubi 极简暗黑、Y2K 复古宽松风",
+      "priceTier": "平价",
+      "genders": [
+        "女装",
+        "男装"
+      ],
+      "audience": "喜欢 K-pop 爱豆私服、宽大牛仔裤和修身辣妹上衣的年轻人",
+      "signatureItems": [
+        "Baggy 阔腿牛仔裤",
+        "Acubi 短款上衣",
+        "Oversize 卫衣",
+        "工装裤"
+      ],
+      "curatedSummary": "点击图片可直接进入站内爆火的「灰水洗阔腿牛仔 CO323」与韩系街头专区。",
+      "curatedLinks": [
+        {
+          "label": "灰水洗阔腿牛仔 CO323",
+          "url": "https://lewkin.com/products/grey-washed-wide-leg-jeans-co323"
+        },
+        {
+          "label": "男装高领针织开衫",
+          "url": "https://lewkin.com/products/mens-high-neck-button-cardigan-if503"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/lewkin_1.jpg",
+          "label": "爆款：Acubi 拉链针织 + 街头穿搭",
+          "cta": "逛街头专区",
+          "url": "https://lewkin.com/collections/korean-street-fashion"
+        },
+        {
+          "image": "./assets/lewkin_2.jpg",
+          "label": "爆款单品：Grey Washed 阔腿牛仔 CO323",
+          "cta": "直达商品页",
+          "url": "https://lewkin.com/products/grey-washed-wide-leg-jeans-co323"
+        }
+      ],
+      "shipping": "首尔仓 DHL 直邮美国（满 $80 免邮）",
+      "chinaSupport": "主打美国与国际配送（支持全球物流）",
+      "language": "英文界面",
+      "description": "加州韩裔团队运营、首尔直发，版型紧跟当下首尔街头流行趋势，发货速度在同类里很快。",
+      "tip": "每件衣服都有精确到厘米的尺码表，Baggy 牛仔裤非常热门，建议凑单满 $80 拿免邮。",
+      "directUS": true,
+      "cnReady": false,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    },
+    {
+      "id": "codibook",
+      "name": "Codibook",
+      "subtitle": "日常温柔 · 整套穿搭示范",
+      "url": "https://codibook.net/collection",
+      "styleCategory": "日常甜美",
+      "styleDetail": "韩系温柔小姐姐、日常甜美、轻通勤学院风",
+      "priceTier": "平价",
+      "genders": [
+        "女装"
+      ],
+      "audience": "喜欢温柔气质穿搭、平时懒得自己搭配单品的女生",
+      "signatureItems": [
+        "温柔针织开衫",
+        "百褶/A字半身裙",
+        "碎花连衣裙",
+        "日常通勤衬衫"
+      ],
+      "curatedSummary": "点击图片直达「每周百套热门穿搭 (Collection)」合集，照着整套直接下单。",
+      "curatedLinks": [
+        {
+          "label": "热门穿搭合集",
+          "url": "https://codibook.net/collection"
+        },
+        {
+          "label": "Codibook 英文站",
+          "url": "https://en.codibook.net/"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/codibook_1.jpg",
+          "label": "爆款：奶油针织开衫 + 飘逸半身裙",
+          "cta": "看整套穿搭",
+          "url": "https://codibook.net/collection"
+        },
+        {
+          "image": "./assets/codibook_2.jpg",
+          "label": "爆款：Soft & Cozy 软糯毛衣百褶裙",
+          "cta": "前往英文站",
+          "url": "https://en.codibook.net/"
+        }
+      ],
+      "shipping": "首尔直邮全球 50+ 国家/地区",
+      "chinaSupport": "支持国际配送（首尔直邮）",
+      "language": "英文 / 韩文 / 日文",
+      "description": "把单品组合成真实上身穿搭，选款轻松不踩雷，价格也很适合日常频繁换新。",
+      "tip": "新人首单通常有 10% 折扣，看中一套穿搭时建议核对每件上衣的“均码”衣长。",
+      "directUS": true,
+      "cnReady": false,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    },
+    {
+      "id": "yesstyle",
+      "name": "YesStyle",
+      "subtitle": "亚洲平价服饰与 K-Beauty",
+      "url": "https://www.yesstyle.com/zh_CN/c/korean-fashion-women",
+      "styleCategory": "平价百货",
+      "styleDetail": "韩风平价基础款、学院休闲、日韩混搭百货",
+      "priceTier": "平价",
+      "genders": [
+        "女装",
+        "男装"
+      ],
+      "audience": "学生党、预算有限、习惯用简体中文页面一站买齐服饰美妆的人",
+      "signatureItems": [
+        "平价纯棉T恤",
+        "日常连衣裙",
+        "学院风毛衣",
+        "平价银饰与发饰"
+      ],
+      "curatedSummary": "自带「韩流女装中文专区」与「K-Pop 同款热销专区」，带图买家秀丰富。",
+      "curatedLinks": [
+        {
+          "label": "韩流女装中文专区",
+          "url": "https://www.yesstyle.com/zh_CN/c/korean-fashion-women"
+        },
+        {
+          "label": "K-Pop 热销穿搭",
+          "url": "https://www.yesstyle.com/en/kpop-outfits"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/yesstyle_1.jpg",
+          "label": "爆款：条纹针织 + 学院牛仔半裙",
+          "cta": "逛中文专区",
+          "url": "https://www.yesstyle.com/zh_CN/c/korean-fashion-women"
+        },
+        {
+          "image": "./assets/yesstyle_2.jpg",
+          "label": "爆款：K-Pop 学院风百褶裙套装",
+          "cta": "直达 K-Pop 专区",
+          "url": "https://www.yesstyle.com/en/kpop-outfits"
+        }
+      ],
+      "shipping": "香港仓直邮全球（满额免邮）",
+      "chinaSupport": "支持中文界面与全球多地配送",
+      "language": "简体中文",
+      "description": "老牌亚洲平价百货站，款式极其庞大、支付方式友好，非常适合新手入门。",
+      "tip": "站内混杂不同产地的平价货源，下单前一定要看“带图评论”和面料成分，避开纯化纤低价款。",
+      "directUS": true,
+      "cnReady": true,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    },
+    {
+      "id": "zigzag_ably",
+      "name": "Zigzag / ABLY（本土进阶）",
+      "subtitle": "韩国国民级女装集合 App",
+      "url": "https://zigzag.kr/",
+      "styleCategory": "日常甜美",
+      "styleDetail": "同步首尔街头实时流行（汇聚 4000+ 韩国本土女装网店）",
+      "priceTier": "平价",
+      "genders": [
+        "女装"
+      ],
+      "audience": "一次买多件、想用韩国本地原价（比国际站便宜约30%）的进阶买家",
+      "signatureItems": [
+        "每日上新韩系上衣",
+        "平价针织与小衫",
+        "本土小众网店裙装"
+      ],
+      "curatedSummary": "直达韩国本土真实商品页：美利奴羊毛提花针织、V领罗纹针织开衫等。",
+      "curatedLinks": [
+        {
+          "label": "羊毛提花针织商品页",
+          "url": "https://store.zigzag.kr/catalog/products/173496470"
+        },
+        {
+          "label": "V领罗纹开衫商品页",
+          "url": "https://store.zigzag.kr/catalog/products/163984591"
+        }
+      ],
+      "slides": [
+        {
+          "image": "./assets/zigzag_ably_1.jpg",
+          "label": "爆款：本土网店美利奴羊毛提花针织",
+          "cta": "直达商品页",
+          "url": "https://store.zigzag.kr/catalog/products/173496470"
+        },
+        {
+          "image": "./assets/zigzag_ably_2.jpg",
+          "label": "爆款：修身温柔 V 领罗纹针织开衫",
+          "cta": "直达商品页",
+          "url": "https://store.zigzag.kr/catalog/products/163984591"
+        }
+      ],
+      "shipping": "仅限韩国本土配送（需转运仓/代购）",
+      "chinaSupport": "可通过中韩转运仓寄回中国或美国",
+      "language": "仅韩文（需浏览器翻译）",
+      "description": "韩国本地女生装机必备，价格最真实、上新最快，但操作门槛相对高一点。",
+      "tip": "需要自己找一家韩国转运仓合并包裹，适合换季时一次性买 5 件以上平摊国际运费。",
+      "directUS": false,
+      "cnReady": false,
+      "updatedAt": "2026-12-16",
+      "lastStatus": "seed"
+    }
+  ]
+}
